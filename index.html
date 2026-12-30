@@ -460,6 +460,40 @@ button,.btn{max-width:100%;overflow-wrap:break-word}
 .btab.on{margin-bottom:-1px;font-weight:700;box-shadow:inset 0 3px 0 var(--gold)}
 .vt{font-size:22px;font-weight:700;margin:14px 0 12px;letter-spacing:.01em}
 .backrow + .vt{margin-top:2px}
+
+/* importar contatos */
+.imp-row{display:flex;gap:8px;margin-bottom:10px}
+.imp-row .btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;font-size:14px}
+.vc-bar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px;font-size:13px;color:var(--mute)}
+.lnk{color:var(--gold);font-weight:700;font-size:14px;padding:4px 0}
+.vc-list{max-height:42vh;overflow-y:auto;border-radius:14px;background:var(--card2);margin-bottom:12px}
+.vc-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.vc-row:last-child{border-bottom:0}
+.vc-row input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.vc-row span{min-width:0}.vc-row b{display:block;font-size:15px;overflow-wrap:break-word}.vc-row small{display:block;font-size:12.5px;color:var(--mute)}
+.vc-row.dup{opacity:.5}
+.btn:disabled{opacity:.45;pointer-events:none}
+
+/* orçamento: campos com rótulo flutuante */
+.sh-sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.of{position:relative;margin-bottom:14px;min-width:0}
+.of input,.of textarea{width:100%;min-width:0;background:transparent;border:1.5px solid var(--line2);border-radius:10px;padding:22px 14px 8px;font-size:16px;color:var(--fg);display:block}
+.of textarea{resize:none;min-height:84px;line-height:1.35}
+.of label{position:absolute;left:15px;top:16px;font-size:16px;color:var(--mute);pointer-events:none;transition:all .12s;max-width:calc(100% - 30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0;font-weight:400}
+.of input:focus,.of textarea:focus{border-color:var(--gold);outline:0}
+.of input:focus+label,.of textarea:focus+label,.of input:not(:placeholder-shown)+label,.of textarea:not(:placeholder-shown)+label,.of input[type=date]+label{top:6px;font-size:11.5px;color:var(--gold)}
+.field-row .of label{font-size:14px}
+.qv{background:var(--tile);border-radius:14px;padding:14px;margin-bottom:14px}
+.qv>b{display:block;font-size:15px;margin-bottom:10px}
+.qv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.qv-chips .chip{display:inline-flex;align-items:center;gap:6px}
+.qv .of{margin-top:2px}
+.qv-info{display:flex;align-items:center;gap:8px;background:rgba(255,190,50,.14);color:var(--gold);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px}
+.q-foot{display:flex;align-items:center;gap:12px;margin-top:6px}
+.q-foot .btn{flex:1;margin:0}
+.q-cancel{padding:12px 14px;font-size:16px}
+.kv.col{flex-direction:column;gap:4px}.kv.col b{text-align:left}
+.pre{white-space:pre-wrap}
 </style>
 
 </head>
@@ -546,7 +580,7 @@ const IC = {
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
   bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
   pdf: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14h6M9 17h4"/>',
-  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  gear: '<path d="M19.26 9.75 L21.86 10.31 L21.86 13.69 L19.26 14.25 L18.72 15.55 L20.17 17.77 L17.77 20.17 L15.55 18.72 L14.25 19.26 L13.69 21.86 L10.31 21.86 L9.75 19.26 L8.45 18.72 L6.23 20.17 L3.83 17.77 L5.28 15.55 L4.74 14.25 L2.14 13.69 L2.14 10.31 L4.74 9.75 L5.28 8.45 L3.83 6.23 L6.23 3.83 L8.45 5.28 L9.75 4.74 L10.31 2.14 L13.69 2.14 L14.25 4.74 L15.55 5.28 L17.77 3.83 L20.17 6.23 L18.72 8.45Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2"/>',
   phone: '<path d="M6 3h4l2 5-2.5 1.5a11 11 0 005 5L16 12l5 2v4a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
   cloud: '<path d="M7 18a4 4 0 010-8 5 5 0 019.5-1A4.5 4.5 0 0117 18z"/>',
@@ -949,7 +983,8 @@ function clientStats(c) {
   return { n: sales.length, total: sales.reduce((n, s) => n + saleInfo(s).paid, 0), last: last, sales: sales };
 }
 function vClients() {
-  return '<div class="field search">' + ic('search', 18) + '<input id="q-client" type="search" placeholder="Buscar cliente" value="' + esc(Q.client) + '" aria-label="Buscar cliente"></div><div id="clientList"></div>';
+  return '<div class="imp-row"><button class="btn ghost" data-act="impContacts">' + ic('people', 18) + 'Importar da agenda</button><button class="btn ghost" data-act="impVcf">' + ic('receipt', 18) + 'Arquivo .vcf</button><input id="vcf-file" type="file" accept=".vcf,text/vcard,text/x-vcard,text/directory" hidden></div>' +
+    '<div class="field search">' + ic('search', 18) + '<input id="q-client" type="search" placeholder="Buscar cliente" value="' + esc(Q.client) + '" aria-label="Buscar cliente"></div><div id="clientList"></div>';
 }
 function paintClients() {
   const box = $('#clientList'); if (!box) return;
@@ -962,6 +997,77 @@ function paintClients() {
   }).join('') + '</div>' : '<div class="empty">' + ic('people', 34) + '<p>' + (q ? 'Nenhum cliente encontrado.' : 'Nenhum cliente cadastrado.') + '</p><small>Toque em Novo Cliente para adicionar.</small></div>';
 }
 
+/* ---------- importar contatos ---------- */
+const phoneKey = t => { const d = String(t || '').replace(/\D/g, ''); return d.length >= 8 ? d.slice(-8) : ''; };
+function existingKeys() {
+  const ph = new Set(), nm = new Set();
+  sel('client').forEach(c => { const k = phoneKey(c.phone); if (k) ph.add(k); nm.add(c.name.trim().toLowerCase()); });
+  return { ph: ph, nm: nm };
+}
+function isDupContact(c, ex) { const k = phoneKey(c.phone); return k ? ex.ph.has(k) : ex.nm.has(c.name.trim().toLowerCase()); }
+function importContacts(list) {
+  const ex = existingKeys(); let added = 0, dup = 0;
+  list.forEach(c => {
+    const name = (c.name || '').trim(); if (!name) return;
+    if (isDupContact({ name: name, phone: c.phone }, ex)) { dup++; return; }
+    upsert({ id: uid(), biz: S.activeId, kind: 'client', name: name, phone: (c.phone || '').trim(), note: '', createdAt: Date.now() });
+    const k = phoneKey(c.phone); if (k) ex.ph.add(k); ex.nm.add(name.toLowerCase()); added++;
+  });
+  render();
+  toast(added ? added + (added === 1 ? ' cliente importado' : ' clientes importados') + (dup ? ' · ' + dup + ' já cadastrado' + (dup > 1 ? 's' : '') : '') : (dup ? 'Esses contatos já estão cadastrados' : 'Nenhum contato com nome para importar'));
+}
+function pickContacts() {
+  if (!(navigator.contacts && navigator.contacts.select)) { vcfHelp(); return; }
+  navigator.contacts.select(['name', 'tel'], { multiple: true }).then(r => {
+    if (!r || !r.length) return;
+    importContacts(r.map(x => ({ name: (x.name && x.name[0]) || '', phone: (x.tel && x.tel[0]) || '' })));
+  }).catch(() => vcfHelp());
+}
+function vcfHelp() {
+  openSheet('Importar da agenda', '<p class="mute" style="font-size:15px;line-height:1.45;margin-bottom:12px">Este aparelho ou navegador não deixa o app abrir a agenda direto. Faça assim:</p>' +
+    '<ol class="mute" style="font-size:15px;line-height:1.5;padding-left:20px;margin-bottom:14px"><li>Abra o app <b>Contatos</b> do celular.</li><li>Exporte ou compartilhe os contatos em um arquivo <b>.vcf</b>.</li><li>Volte aqui, toque em <b>Escolher arquivo</b> e selecione o .vcf.</li></ol>' +
+    '<button class="btn" data-act="impVcf">Escolher arquivo .vcf</button>');
+}
+function decodeQP(v) {
+  const b = [], t = v.replace(/=\r?\n/g, '');
+  for (let i = 0; i < t.length; i++) { if (t[i] === '=' && /^[0-9A-Fa-f]{2}$/.test(t.substr(i + 1, 2))) { b.push(parseInt(t.substr(i + 1, 2), 16)); i += 2; } else b.push(t.charCodeAt(i) & 255); }
+  try { return new TextDecoder('utf-8').decode(new Uint8Array(b)); } catch (e) { return t; }
+}
+function parseVcf(txt) {
+  const lines = txt.replace(/\r\n?/g, '\n').replace(/=\n(?=[^\n]*)/g, (m, off, str) => m).split('\n'), un = [];
+  lines.forEach(l => { if (/^[ \t]/.test(l) && un.length) un[un.length - 1] += l.slice(1); else un.push(l); });
+  const out = []; let cur = null;
+  un.forEach(l => {
+    const u = l.trim().toUpperCase();
+    if (u === 'BEGIN:VCARD') { cur = { name: '', n: '', phone: '' }; return; }
+    if (u === 'END:VCARD') { if (cur) { const nm = (cur.name || cur.n).trim(); if (nm) out.push({ name: nm, phone: cur.phone }); } cur = null; return; }
+    if (!cur) return;
+    const i = l.indexOf(':'); if (i < 0) return;
+    const head = l.slice(0, i).split(';'), key = head[0].replace(/^.*\./, '').toUpperCase(); let val = l.slice(i + 1);
+    if (head.some(h => /QUOTED-PRINTABLE/i.test(h))) val = decodeQP(val);
+    val = val.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
+    if (key === 'FN' && !cur.name) cur.name = val;
+    else if (key === 'N' && !cur.n) { const p = val.split(';'); cur.n = [p[3], p[1], p[2], p[0]].filter(Boolean).join(' ').trim(); }
+    else if (key === 'TEL' && !cur.phone) cur.phone = val;
+  });
+  return out;
+}
+let VC = null;
+function vcfSheet(list) {
+  const ex = existingKeys();
+  VC = { q: '', list: list.map(c => ({ name: c.name, phone: c.phone, dup: isDupContact(c, ex), sel: false })) };
+  VC.list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  openSheet('Importar contatos', '<div class="field search">' + ic('search', 18) + '<input id="vc-q" type="search" placeholder="Buscar contato" autocomplete="off" aria-label="Buscar contato"></div>' +
+    '<div class="vc-bar"><span id="vc-n"></span><button class="lnk" type="button" data-act="vcAll">Selecionar todos</button></div><div class="vc-list" id="vc-list"></div>' +
+    '<button class="btn" data-act="vcRun" id="vc-go">Importar</button>', paintVc);
+}
+function paintVc() {
+  if (!VC) return; const q = VC.q.trim().toLowerCase(), box = $('#vc-list'); if (!box) return;
+  const idx = []; VC.list.forEach((c, i) => { if (!q || c.name.toLowerCase().indexOf(q) >= 0 || (c.phone || '').replace(/\D/g, '').indexOf(q.replace(/\D/g, '') || '§') >= 0) idx.push(i); });
+  box.innerHTML = idx.slice(0, 300).map(i => { const c = VC.list[i]; return '<label class="vc-row' + (c.dup ? ' dup' : '') + '"><input type="checkbox" data-vci="' + i + '"' + (c.sel ? ' checked' : '') + (c.dup ? ' disabled' : '') + '><span><b>' + esc(c.name) + '</b><small>' + esc(c.phone || 'Sem telefone') + (c.dup ? ' · já cadastrado' : '') + '</small></span></label>'; }).join('') +
+    (idx.length > 300 ? '<p class="mute" style="text-align:center;font-size:13px;padding:8px">Mostrando 300 de ' + idx.length + '. Use a busca.</p>' : '') + (idx.length ? '' : '<p class="mute" style="text-align:center;padding:14px">Nenhum contato encontrado.</p>');
+  const n = VC.list.filter(c => c.sel).length; $('#vc-n').textContent = VC.list.length + ' contatos no arquivo'; const go = $('#vc-go'); go.textContent = n ? 'Importar ' + n + (n === 1 ? ' contato' : ' contatos') : 'Importar'; go.disabled = !n;
+}
 function vItems() {
   let list = sel('item').sort(byName);
   if (itemFilter !== 'todos') list = list.filter(i => i.type === itemFilter);
@@ -974,7 +1080,7 @@ function vItems() {
 const QSTAT = { aberto: ['Em aberto', 'b-mute'], aprovado: ['Aprovado', 'b-ok'], recusado: ['Recusado', 'b-warn'] };
 function vQuotes() {
   const list = sel('quote').sort((a, b) => b.date.localeCompare(a.date) || (b.number || '').localeCompare(a.number || ''));
-  return list.length ? '<div class="list">' + list.map(q => '<button class="row" data-act="quote" data-id="' + q.id + '"><span class="ico">' + ic('receipt') + '</span><span class="rt"><b>' + esc(q.clientName || 'Sem cliente') + '</b><small>Nº ' + esc(q.number) + ' · ' + shortDate(q.date) + '</small></span><span class="rs"><b>' + money(q.total) + '</b><span class="badge ' + QSTAT[q.status || 'aberto'][1] + '">' + QSTAT[q.status || 'aberto'][0] + '</span></span></button>').join('') + '</div>' :
+  return list.length ? '<div class="list">' + list.map(q => '<button class="row" data-act="quote" data-id="' + q.id + '"><span class="ico">' + ic('receipt') + '</span><span class="rt"><b>' + esc(q.clientName || 'Sem cliente') + '</b><small>' + (q.title ? esc(q.title) + ' · ' : '') + 'Nº ' + esc(q.number) + ' · ' + shortDate(q.date) + '</small></span><span class="rs"><b>' + money(q.total) + '</b><span class="badge ' + QSTAT[q.status || 'aberto'][1] + '">' + QSTAT[q.status || 'aberto'][0] + '</span></span></button>').join('') + '</div>' :
     '<div class="empty">' + ic('receipt', 34) + '<p>Nenhum orçamento emitido.</p><small>Toque em Novo Orçamento para criar um e enviar ao cliente.</small></div>';
 }
 
@@ -1456,43 +1562,81 @@ function expenseSheet(e) {
     (isNew ? '' : '<button class="btn danger" data-act="delExpense" data-id="' + e.id + '" data-confirm="1">Excluir</button>'));
 }
 
+// ---- Orçamento: helpers para aceitar o formato antigo (lista de itens) e o novo (texto livre)
+const qGross = q => q.gross != null ? q.gross : (q.total || 0) + (q.discount || 0);
+const qItemsText = q => q.itemsText != null ? q.itemsText : (q.items || []).map(i => i.qty + 'x ' + i.name + ' - ' + money(i.price * i.qty)).join('\n');
+const daysUntil = iso => Math.round((parseIso(iso) - parseIso(todayIso())) / 864e5);
+let QD = null;
+function qValidInfo() {
+  const d = daysUntil(QD.validUntil);
+  return 'Válido até ' + longDate(QD.validUntil) + ' (' + d + (d === 1 ? ' dia)' : ' dias)');
+}
+function paintQValid() {
+  $$('.sheet [data-act="qvalid"]').forEach(b => b.classList.toggle('on', b.dataset.arg === QD.pick));
+  const w = $('#q-cust'); if (w) w.hidden = QD.pick !== 'c';
+  const i = $('#q-vinfo span'); if (i) i.textContent = qValidInfo();
+}
+function qCheck() {
+  const ok = $('#q-title').value.trim() && $('#q-client').value.trim() && $('#q-items').value.trim() && parseMoney($('#q-total').value) > 0;
+  const b = $('#q-save'); if (b) b.disabled = !ok;
+}
 function quoteSheet(q) {
   const isNew = !q;
-  D = q ? clean(q) : { id: uid(), biz: S.activeId, kind: 'quote', number: pad3(sel('quote').length + 1), date: todayIso(), validUntil: addDays(todayIso(), 7), clientId: '', clientName: '', clientPhone: '', items: [], discount: 0, total: 0, note: '', status: 'aberto', createdAt: Date.now() };
-  openSheet(isNew ? 'Novo orçamento' : 'Editar orçamento',
-    '<div class="field"><label for="f-client">Cliente</label><input id="f-client" list="dl-clients" autocomplete="off" placeholder="Nome do cliente" value="' + esc(D.clientName) + '">' + clientDatalist() + '</div>' +
-    '<div class="field"><label for="f-phone">Telefone do cliente</label><input id="f-phone" type="tel" inputmode="tel" value="' + esc(D.clientPhone) + '"></div>' +
-    pickerShell() +
-    '<div class="field-row"><div class="field"><label for="f-disc">Desconto (R$)</label><input id="f-disc" inputmode="decimal" placeholder="0,00" value="' + (D.discount ? centsToInput(D.discount) : '') + '"></div><div class="field"><label for="f-valid">Válido até</label><input id="f-valid" type="date" value="' + D.validUntil + '"></div></div>' +
-    '<div class="field"><label for="f-note">Observações</label><input id="f-note" placeholder="Ex.: pagamento na entrega" value="' + esc(D.note) + '"></div>' +
-    '<div class="totalbar"><span>Total</span><b id="tot"></b></div><button class="btn" data-act="saveQuote">' + (isNew ? 'Criar orçamento' : 'Salvar alterações') + '</button>',
-    () => { paintPicker(); $('#f-disc').addEventListener('input', updTotal);
-      $('#f-client').addEventListener('change', () => { const c = sel('client').find(x => x.name.toLowerCase() === $('#f-client').value.trim().toLowerCase()); if (c && c.phone && !$('#f-phone').value) $('#f-phone').value = c.phone; }); });
+  QD = q ? clean(q) : { id: uid(), biz: S.activeId, kind: 'quote', number: pad3(sel('quote').length + 1), date: todayIso(), validUntil: addDays(todayIso(), 15), clientId: '', clientName: '', clientPhone: '', title: '', itemsText: '', gross: 0, discount: 0, total: 0, note: '', status: 'aberto', createdAt: Date.now() };
+  if (q) { QD.gross = qGross(q); QD.itemsText = qItemsText(q); }
+  const dd = daysUntil(QD.validUntil);
+  QD.pick = isNew ? '15' : (dd === 7 || dd === 15 || dd === 30 ? String(dd) : 'c');
+  const of = (id, label, val, extra, tag) => '<div class="of">' + (tag === 'ta' ? '<textarea id="' + id + '" rows="3" placeholder=" ">' + esc(val) + '</textarea>' : '<input id="' + id + '" placeholder=" " autocomplete="off" value="' + esc(val) + '"' + (extra || '') + '>') + '<label for="' + id + '">' + label + '</label></div>';
+  const chip = (arg, t) => '<button type="button" class="chip" data-act="qvalid" data-arg="' + arg + '">' + t + '</button>';
+  openSheet(isNew ? 'Emitir Novo Orçamento' : 'Editar Orçamento',
+    '<p class="sh-sub">Preencha as informações da proposta para o cliente.</p>' +
+    of('q-title', 'Título / Descrição Geral *', QD.title || '') +
+    '<div class="of"><input id="q-client" list="dl-clients" placeholder=" " autocomplete="off" value="' + esc(QD.clientName) + '"><label for="q-client">Nome do Cliente *</label>' + clientDatalist() + '</div>' +
+    of('q-phone', 'WhatsApp do Cliente (para envio)', QD.clientPhone || '', ' type="tel" inputmode="tel"') +
+    of('q-items', 'Itens / Serviços Detalhados *', QD.itemsText, '', 'ta') +
+    '<div class="field-row">' + of('q-total', 'Valor Total (R$) *', QD.gross ? centsToInput(QD.gross) : '', ' inputmode="decimal"') + of('q-disc', 'Desconto (R$)', QD.discount ? centsToInput(QD.discount) : '', ' inputmode="decimal"') + '</div>' +
+    '<div class="qv"><b>Validade da Proposta:</b><div class="qv-chips">' + chip('7', '7 dias') + chip('15', '15 dias') + chip('30', '30 dias') + '<button type="button" class="chip" data-act="qvalid" data-arg="c">' + ic('pencil', 16) + ' Personalizar</button></div>' +
+    '<div class="of" id="q-cust" hidden><input id="q-valid" type="date" min="' + todayIso() + '" placeholder=" " value="' + QD.validUntil + '"><label for="q-valid">Data de validade</label></div>' +
+    '<div class="qv-info" id="q-vinfo">' + ic('calendar', 18) + '<span></span></div></div>' +
+    of('q-note', 'Condições de Pagamento / Observações', QD.note || '', '', 'ta') +
+    '<div class="q-foot"><button type="button" class="lnk q-cancel" data-act="closeSheet">Cancelar</button><button type="button" class="btn" id="q-save" data-act="saveQuote" disabled>Salvar Orçamento</button></div>',
+    el => {
+      paintQValid(); qCheck();
+      el.addEventListener('input', e => {
+        if (e.target.id === 'q-valid' && e.target.value) { const mn = todayIso(); QD.validUntil = e.target.value < mn ? mn : e.target.value; paintQValid(); }
+        qCheck();
+      });
+      $('#q-client').addEventListener('change', () => { const c = sel('client').find(x => x.name.toLowerCase() === $('#q-client').value.trim().toLowerCase()); if (c && c.phone && !$('#q-phone').value) { $('#q-phone').value = c.phone; qCheck(); } });
+    });
 }
 const pad3 = n => String(n).padStart(3, '0');
 function saveQuote() {
-  updTotal();
-  if (!D.items.length) { toast('Adicione ao menos um item'); return; }
-  const name = $('#f-client').value.trim();
-  D.clientName = name; D.clientPhone = $('#f-phone').value.trim();
-  const c = name ? sel('client').find(x => x.name.toLowerCase() === name.toLowerCase()) : null;
-  D.clientId = c ? c.id : '';
-  D.validUntil = $('#f-valid').value || D.validUntil; D.note = $('#f-note').value.trim();
-  D.demo = undefined;
-  upsert(clean(D)); closeSheet(); view = 'quotes'; render(); toast('Orçamento salvo');
+  qCheck(); if ($('#q-save').disabled) { toast('Preencha os campos com *'); return; }
+  const gross = parseMoney($('#q-total').value); let disc = parseMoney($('#q-disc').value); if (disc > gross) disc = gross;
+  const name = $('#q-client').value.trim();
+  QD.title = $('#q-title').value.trim(); QD.clientName = name; QD.clientPhone = $('#q-phone').value.trim();
+  QD.itemsText = $('#q-items').value.trim(); QD.gross = gross; QD.discount = disc; QD.total = gross - disc;
+  QD.note = $('#q-note').value.trim(); QD.items = [];
+  const c = sel('client').find(x => x.name.toLowerCase() === name.toLowerCase());
+  QD.clientId = c ? c.id : '';
+  delete QD.pick; QD.demo = undefined;
+  upsert(clean(QD)); closeSheet(); view = 'quotes'; render(); toast('Orçamento salvo');
 }
 function quoteDetail(id) {
   const q = S.records.find(r => r.id === id); if (!q) return;
-  const msg = 'Olá' + (q.clientName ? ' ' + q.clientName : '') + '! Segue o orçamento nº ' + q.number + ' da ' + biz().name + ':\n' + q.items.map(i => i.qty + 'x ' + i.name + ' - ' + money(i.price * i.qty)).join('\n') + '\n' + (q.discount ? 'Desconto: ' + money(q.discount) + '\n' : '') + 'Total: ' + money(q.total) + '\nVálido até ' + longDate(q.validUntil) + '.';
+  const txt = qItemsText(q);
+  const msg = 'Olá' + (q.clientName ? ' ' + q.clientName : '') + '! Segue o orçamento nº ' + q.number + ' da ' + biz().name + (q.title ? ' (' + q.title + ')' : '') + ':\n' + txt + '\n' + (q.discount ? 'Valor: ' + money(qGross(q)) + '\nDesconto: ' + money(q.discount) + '\n' : '') + 'Total: ' + money(q.total) + (q.note ? '\n' + q.note : '') + '\nVálido até ' + longDate(q.validUntil) + '.';
   openSheet('Orçamento nº ' + q.number, '<div class="mini-list">' +
+    (q.title ? '<div class="kv"><span>Descrição</span><b>' + esc(q.title) + '</b></div>' : '') +
     '<div class="kv"><span>Cliente</span><b>' + esc(q.clientName || 'Não informado') + '</b></div><div class="kv"><span>Emitido em</span><b>' + longDate(q.date) + '</b></div><div class="kv"><span>Válido até</span><b>' + longDate(q.validUntil) + '</b></div>' +
-    q.items.map(i => '<div class="kv"><span>' + i.qty + '× ' + esc(i.name) + '</span><b>' + money(i.price * i.qty) + '</b></div>').join('') +
-    (q.discount ? '<div class="kv"><span>Desconto</span><b>− ' + money(q.discount) + '</b></div>' : '') +
-    '<div class="kv"><span>Total</span><b style="font-size:20px;color:var(--gold)">' + money(q.total) + '</b></div>' + (q.note ? '<div class="kv"><span>Observações</span><b>' + esc(q.note) + '</b></div>' : '') + '</div>' +
+    '<div class="kv col"><span>Itens / Serviços</span><b class="pre">' + esc(txt) + '</b></div>' +
+    (q.discount ? '<div class="kv"><span>Valor</span><b>' + money(qGross(q)) + '</b></div><div class="kv"><span>Desconto</span><b>− ' + money(q.discount) + '</b></div>' : '') +
+    '<div class="kv"><span>Total</span><b style="font-size:20px;color:var(--gold)">' + money(q.total) + '</b></div>' + (q.note ? '<div class="kv col"><span>Condições / Observações</span><b class="pre">' + esc(q.note) + '</b></div>' : '') + '</div>' +
     '<div class="field" style="margin-top:14px"><label>Situação</label>' + segHtml([['aberto', 'Em aberto'], ['aprovado', 'Aprovado'], ['recusado', 'Recusado']], q.status || 'aberto', 'qstatus').replace(/data-act="qstatus"/g, 'data-act="qstatus" data-id="' + q.id + '"') + '</div>' +
     '<button class="btn" data-act="quoteToSale" data-id="' + q.id + '">Converter em venda</button>' +
-    '<div class="btn-row"><button class="btn ghost" data-act="quotePdf" data-id="' + q.id + '">Gerar PDF</button><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(q.clientPhone ? waLink(q.clientPhone, msg) : 'https://wa.me/?text=' + encodeURIComponent(msg)) + '">WhatsApp</a></div>' +
-    '<div class="btn-row"><button class="btn ghost" data-act="editQuote" data-id="' + q.id + '">Editar</button><button class="btn danger" data-act="delQuote" data-id="' + q.id + '" data-confirm="1">Excluir</button></div>');
+    '<div class="btn-row"><button class="btn ghost" data-act="quotePdfOpen" data-id="' + q.id + '">Visualizar PDF</button><button class="btn ghost" data-act="quotePdf" data-id="' + q.id + '">Compartilhar PDF</button></div>' +
+    '<div class="btn-row"><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(q.clientPhone ? waLink(q.clientPhone, msg) : 'https://wa.me/?text=' + encodeURIComponent(msg)) + '">WhatsApp</a><button class="btn ghost" data-act="editQuote" data-id="' + q.id + '">Editar</button></div>' +
+    '<button class="btn danger" data-act="delQuote" data-id="' + q.id + '" data-confirm="1">Excluir</button>');
 }
 
 function bizSheet() {
@@ -1555,13 +1699,20 @@ async function loadPdf() {
   return window.jspdf.jsPDF;
 }
 const clip = (doc, t, w) => { t = String(t == null ? '' : t); if (doc.getTextWidth(t) <= w) return t; while (t.length > 1 && doc.getTextWidth(t + '...') > w) t = t.slice(0, -1); return t + '...'; };
+function pdfTheme(b) {
+  const pal = PAL.find(x => x.id === themeOf(b || biz())) || PAL[0];
+  const lum = h => { const c = hex2(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  let dk = mix(pal.acc2, '#000000', 0.2); for (let i = 0; i < 6 && lum(dk) > 0.28; i++) dk = mix(dk, '#000000', 0.15);
+  return { A: hex2(dk), AP: hex2(mix(pal.acc, '#ffffff', 0.9)), AB: hex2(mix(pal.acc, '#ffffff', 0.55)) };
+}
 function pdfKit(doc, title, sub) {
+  const TH = pdfTheme();
   const W = 595, H = 842, M = 40; const k = { y: M, page: 1 };
   const san = s => String(s).replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u2212/g, '-');
   const rawText = doc.text.bind(doc);
   doc.text = (t, x, y, o) => rawText(typeof t === 'string' ? san(t) : t, x, y, o);
   const head = () => {
-    doc.setFillColor(251, 182, 42); doc.rect(0, 0, W, 8, 'F');
+    doc.setFillColor(TH.A[0], TH.A[1], TH.A[2]); doc.rect(0, 0, W, 8, 'F');
     doc.setTextColor(30, 30, 30); doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text(title, M, 44);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110, 110, 110); doc.text(sub, M, 60);
     k.y = 82;
@@ -1587,7 +1738,7 @@ function pdfLogo(doc, b, x, y, mw, mh) {
 }
 function drawReportPdf(doc, rg, d, b) {
   const W = 595, H = 842, M = 36, R = W - M, CW = R - M;
-  const G = [13, 106, 72], GL = [220, 240, 228], INK = [25, 28, 30], MUTE = [90, 96, 100], LN = [200, 205, 208], NEU = [247, 248, 248];
+  const { A: G, AP: GL } = pdfTheme(b), INK = [25, 28, 30], MUTE = [90, 96, 100], LN = [200, 205, 208], NEU = [247, 248, 248];
   const fill = c => doc.setFillColor(c[0], c[1], c[2]), stroke = c => doc.setDrawColor(c[0], c[1], c[2]), col = c => doc.setTextColor(c[0], c[1], c[2]);
   const font = (bold, size) => { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); };
   const T = (t, x, y, o) => doc.text(String(t), x, y, o);
@@ -1607,7 +1758,7 @@ function drawReportPdf(doc, rg, d, b) {
   // cartões
   const cw = (CW - 20) / 3;
   const ST = {
-    main: { bg: [232, 245, 236], bd: G, lw: 1.8, lc: G, vc: G },
+    main: { bg: GL, bd: G, lw: 1.8, lc: G, vc: G },
     neu: { bg: NEU, bd: LN, lw: 1, lc: INK, vc: INK },
     ok: { bg: [232, 245, 236], bd: [76, 168, 100], lw: 1.4, lc: [40, 120, 60], vc: [30, 100, 50] },
     bad: { bg: [255, 232, 236], bd: [220, 70, 80], lw: 1.4, lc: [190, 40, 50], vc: [190, 30, 45] }
@@ -1626,7 +1777,7 @@ function drawReportPdf(doc, rg, d, b) {
   card(1, 1, 'Valor Pendente', money(d.pend), ST.bad);
   card(2, 1, 'Melhor Dia', d.best ? longDate(d.best.date) + ' (' + money(d.best.total) + ')' : '-', ST.neu);
   // destaque
-  fill([240, 246, 232]); doc.roundedRect(M, 258, CW, 28, 5, 5, 'F');
+  fill(GL); doc.roundedRect(M, 258, CW, 28, 5, 5, 'F');
   star(M + 14, 272, 6, [245, 190, 40]);
   font(true, 9); col(G); T('DESTAQUE DO PERÍODO:', M + 26, 275);
   font(false, 8.5); col(INK);
@@ -1694,8 +1845,7 @@ async function makeSalePdf(s) {
 }
 function drawSalePdf(doc, s) {
   const b = biz(), inf = saleInfo(s), W = 595, H = 842, M = 40, R = W - M;
-  const pal = PAL.find(x => x.id === themeId()) || PAL[0];
-  const A = hex2(mix(pal.acc2, '#000000', 0.2)), AP = hex2(mix(pal.acc, '#ffffff', 0.9)), AP2 = hex2(mix(pal.acc, '#ffffff', 0.8));
+  const { A, AP } = pdfTheme(b);
   const INK = [30, 32, 38], MUTE = [95, 100, 110], LINE = [210, 214, 222], BOX = [248, 249, 251], HEAD = [237, 241, 247];
   const ST = { pago: ['PAGO', [22, 140, 80], [226, 245, 235]], parcial: ['PARCIAL', [200, 100, 10], [255, 239, 220]], pendente: ['PENDENTE', [214, 70, 10], [255, 232, 222]] }[inf.state];
   const fill = c => doc.setFillColor(c[0], c[1], c[2]), stroke = c => doc.setDrawColor(c[0], c[1], c[2]), col = c => doc.setTextColor(c[0], c[1], c[2]);
@@ -1765,17 +1915,88 @@ function drawSalePdf(doc, s) {
   const n = doc.getNumberOfPages();
   for (let p = 1; p <= n; p++) { doc.setPage(p); font(false, 8); col(MUTE); T('Página ' + p, R, 820, { align: 'right' }); }
 }
-async function makeQuotePdf(q) {
+function drawQuotePdf(doc, q, b) {
+  const W = 595, H = 842, M = 28, R = W - M, CW = R - M;
+  const { A: BL, AP: BLL, AB: BLB } = pdfTheme(b), INK = [25, 28, 30], MUTE = [96, 100, 104], GR = [250, 250, 250], GB = [224, 224, 224];
+  const fill = c => doc.setFillColor(c[0], c[1], c[2]), stroke = c => doc.setDrawColor(c[0], c[1], c[2]), col = c => doc.setTextColor(c[0], c[1], c[2]);
+  const font = (bold, size) => { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); };
+  const T = (t, x, y, o) => doc.text(String(t), x, y, o);
+  const box = (x, y, w, h, f, s, r, lw) => { fill(f); stroke(s); doc.setLineWidth(lw || 0.8); doc.roundedRect(x, y, w, h, r || 8, r || 8, 'FD'); };
+  const num = '#ORC-' + String(parseInt(q.number, 10) || 0).padStart(4, '0');
+  const days = Math.max(0, Math.round((parseIso(q.validUntil) - parseIso(q.date)) / 864e5));
+  const foot = () => { stroke(GB); doc.setLineWidth(0.8); doc.line(M, H - 44, R, H - 44); font(false, 9); col(MUTE); T('Emitido via Meu Negócio • Documento comercial oficial', M, H - 28); };
+  const top = () => { fill(BL); doc.rect(0, 0, W, 13, 'F'); };
+  top();
+  font(true, 24); col(BL); T('PROPOSTA DE ORÇAMENTO', M, 54);
+  font(true, 11); const bw = doc.getTextWidth(num) + 24; box(R - bw, 33, bw, 26, BLL, BLB, 8); col(BL); T(num, R - bw / 2, 50, { align: 'center' });
+  let y = 72;
+  box(M, y, CW, 62, GR, GB, 9);
+  const hasL = pdfLogo(doc, b, M + 12, y + 11, 40, 40); const tx = M + (hasL ? 62 : 16);
+  font(true, 16); col(INK); T(b.name || 'Meu negócio', tx, y + 28, { maxWidth: CW - (tx - M) - 12 });
+  font(false, 10.5); col(MUTE); T([b.type, b.phone ? 'Tel/WhatsApp: ' + b.phone : ''].filter(Boolean).join(' • '), tx, y + 46, { maxWidth: CW - (tx - M) - 12 });
+  y += 62 + 14;
+  const ch = q.clientPhone ? 84 : 66;
+  box(M, y, CW, ch, BLL, BLB, 9);
+  font(true, 10); col(BL); T('CLIENTE', M + 16, y + 20); T('PRAZOS & VALIDADE', M + 262, y + 20);
+  font(true, 15); col(INK); doc.splitTextToSize(q.clientName || 'Não informado', 230).slice(0, 2).forEach((l, i) => T(l, M + 16, y + 40 + i * 17));
+  if (q.clientPhone) { font(false, 10); col(MUTE); T(q.clientPhone, M + 16, y + 68); }
+  font(false, 11); col(INK); T('Emissão: ' + longDate(q.date), M + 262, y + 39);
+  font(true, 11); col(BL); T('Válido até: ' + longDate(q.validUntil) + ' (' + days + 'd)', M + 262, y + 56);
+  y += ch + 14;
+  if (q.title) {
+    const tl = doc.splitTextToSize('REFERÊNCIA: ' + q.title.toUpperCase(), CW - 32); font(true, 13);
+    const th = 16 + tl.length * 16; box(M, y, CW, th, BLL, BLB, 7); col(BL); tl.forEach((l, i) => T(l, M + 16, y + 21 + i * 16)); y += th + 12;
+  }
+  font(true, 12); col(BL); T('DESCRITIVO DOS ITENS / SERVIÇOS', M, y + 10); y += 18;
+  font(false, 12); col(INK);
+  const lines = doc.splitTextToSize(qItemsText(q) || '-', CW - 32); const LH = 16;
+  let i = 0;
+  while (i < lines.length) {
+    const room = Math.floor((H - 60 - y - 26) / LH); const n = Math.max(1, Math.min(lines.length - i, room));
+    const h = Math.max(n * LH + 24, i === 0 ? 70 : 0);
+    box(M, y, CW, h, GR, GB, 9); font(false, 12); col(INK);
+    lines.slice(i, i + n).forEach((l, k) => T(l, M + 16, y + 22 + k * LH)); i += n; y += h + 14;
+    if (i < lines.length) { foot(); doc.addPage(); top(); y = 40; }
+  }
+  const rows = q.discount ? 2 : 1, th = 26 + rows * 26 + 46;
+  if (y + th > H - 60) { foot(); doc.addPage(); top(); y = 40; }
+  box(M, y, CW, th, BLL, BL, 10, 1.6);
+  let ry = y + 28; font(false, 12); col(INK);
+  T('Subtotal:', M + 16, ry); T(money(qGross(q)), R - 16, ry, { align: 'right' });
+  if (q.discount) { ry += 24; T('Desconto:', M + 16, ry); T('- ' + money(q.discount), R - 16, ry, { align: 'right' }); }
+  ry += 16; stroke(BLB); doc.setLineWidth(0.8); doc.line(M + 16, ry, R - 16, ry);
+  ry += 28; font(true, 20); col(BL); T('VALOR TOTAL:', M + 16, ry); T(money(q.total), R - 16, ry, { align: 'right' });
+  y += th + 20;
+  if (q.note) {
+    font(true, 12); col(BL);
+    if (y + 40 > H - 60) { foot(); doc.addPage(); top(); y = 40; }
+    T('CONDIÇÕES & OBSERVAÇÕES', M, y + 8); y += 26; font(false, 12); col(INK);
+    doc.splitTextToSize(q.note, CW).forEach(l => { if (y > H - 60) { foot(); doc.addPage(); top(); y = 40; font(false, 12); col(INK); } T(l, M, y); y += 16; });
+  }
+  foot();
+}
+async function makeQuotePdf(q, how) {
+  if (!q) return;
+  let win = null;
+  if (how === 'open') { try { win = window.open('', '_blank'); } catch (e) { win = null; } }
+  toast('Gerando PDF...');
   try {
-    const J = await loadPdf(); const doc = new J({ unit: 'pt', format: 'a4' }); const b = biz();
-    const k = pdfKit(doc, 'Orçamento nº ' + q.number, b.name + (b.phone ? ' · ' + b.phone : ''));
-    k.h2('Dados'); k.kv('Cliente', q.clientName || 'Não informado'); if (q.clientPhone) k.kv('Telefone', q.clientPhone); k.kv('Emitido em', longDate(q.date)); k.kv('Válido até', longDate(q.validUntil));
-    k.h2('Itens');
-    k.table([{ h: 'Descrição', w: 250 }, { h: 'Qtd', w: 45, r: true }, { h: 'Unitário', w: 100, r: true }, { h: 'Total', w: 120, r: true }], q.items.map(i => [i.name, String(i.qty), money(i.price), money(i.price * i.qty)]));
-    k.y += 8; if (q.discount) k.kv('Desconto', '- ' + money(q.discount)); k.kv('Total', money(q.total), true);
-    if (q.note) { k.h2('Observações'); k.need(16); doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text(doc.splitTextToSize(q.note, 500), 40, k.y); }
-    k.foot(); doc.save('orcamento-' + q.number + '.pdf'); toast('Orçamento gerado');
-  } catch (e) { toast('Não foi possível gerar o PDF. Verifique a internet.'); }
+    const J = await loadPdf(); const doc = new J({ unit: 'pt', format: 'a4' });
+    drawQuotePdf(doc, q, biz());
+    const fname = 'orcamento-' + q.number + '.pdf'; const blob = doc.output('blob');
+    if (how === 'open') {
+      const url = URL.createObjectURL(blob);
+      if (win) { win.location.href = url; toast('Orçamento aberto'); } else { doc.save(fname); toast('Orçamento baixado'); }
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 120000);
+    } else {
+      let shared = false;
+      try {
+        const file = new File([blob], fname, { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Orçamento nº ' + q.number, text: 'Orçamento nº ' + q.number + ' - ' + biz().name }); shared = true; }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+      if (!shared) { doc.save(fname); toast('Orçamento baixado'); } else toast('Orçamento compartilhado');
+    }
+  } catch (e) { if (win) { try { win.close(); } catch (x) {} } toast('Não foi possível gerar o PDF. Verifique a internet.'); }
 }
 function exportCsv() {
   const rg = rpRange(), sm = summarize(rg);
@@ -1867,6 +2088,10 @@ document.addEventListener('click', e => {
     case 'dstatus': D.status = arg; paintPay(); break;
     case 'dmethod': D.method = arg; paintPay(); break;
     case 'saveSale': saveSale(); break;
+    case 'impContacts': pickContacts(); break;
+    case 'impVcf': $('#vcf-file') ? $('#vcf-file').click() : (() => { const f = document.createElement('input'); f.type = 'file'; f.accept = '.vcf,text/vcard,text/x-vcard,text/directory'; f.onchange = () => readVcfFile(f.files[0]); f.click(); })(); break;
+    case 'vcAll': if (VC) { const q = VC.q.trim().toLowerCase(); const vis = VC.list.filter(c => !c.dup && (!q || c.name.toLowerCase().indexOf(q) >= 0)); const all = vis.every(c => c.sel); vis.forEach(c => { c.sel = !all; }); paintVc(); } break;
+    case 'vcRun': if (VC) { const l = VC.list.filter(c => c.sel); VC = null; closeSheet(); importContacts(l); } break;
     case 'client': clientSheet(S.records.find(r => r.id === id)); break;
     case 'saveClient': {
       const name = $('#c-name').value.trim(); if (!name) { toast('Informe o nome'); break; }
@@ -1889,10 +2114,12 @@ document.addEventListener('click', e => {
     case 'editQuote': quoteSheet(S.records.find(r => r.id === id)); break;
     case 'saveQuote': saveQuote(); break;
     case 'qstatus': { const q = S.records.find(r => r.id === id); if (q) { q.status = arg; upsert(q); } $$('.sheet .seg button').forEach(b => b.classList.toggle('on', b.dataset.arg === arg)); render(); break; }
-    case 'quotePdf': makeQuotePdf(S.records.find(r => r.id === id)); break;
+    case 'qvalid': { if (!QD) break; QD.pick = arg; if (arg !== 'c') QD.validUntil = addDays(todayIso(), +arg); else { const v = $('#q-valid'); if (v) v.value = QD.validUntil; } paintQValid(); break; }
+    case 'quotePdf': makeQuotePdf(S.records.find(r => r.id === id), 'share'); break;
+    case 'quotePdfOpen': makeQuotePdf(S.records.find(r => r.id === id), 'open'); break;
     case 'quoteToSale': {
       const q = S.records.find(r => r.id === id); if (!q) break;
-      upsert({ id: uid(), biz: S.activeId, kind: 'sale', date: todayIso(), clientId: q.clientId || '', clientName: q.clientName || '', items: clean(q.items), discount: q.discount || 0, total: q.total, method: 'pix', status: 'pendente', payments: [], note: 'Orçamento nº ' + q.number, createdAt: Date.now() });
+      upsert({ id: uid(), biz: S.activeId, kind: 'sale', date: todayIso(), clientId: q.clientId || '', clientName: q.clientName || '', items: q.items && q.items.length ? clean(q.items) : [{ itemId: '', name: q.title || ('Orçamento nº ' + q.number), price: qGross(q), qty: 1 }], discount: q.discount || 0, total: q.total, method: 'pix', status: 'pendente', payments: [], note: 'Orçamento nº ' + q.number, createdAt: Date.now() });
       q.status = 'aprovado'; upsert(q); closeSheet(); if (P.mode !== 'custom') P.cur = todayIso(); revealDate(todayIso()); view = 'sales'; render(); toast('Venda criada como pendente'); break;
     }
     case 'delQuote': del(id); closeSheet(); render(); toast('Orçamento excluído'); break;
@@ -1946,9 +2173,18 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('input', e => {
+  if (e.target.id === 'vc-q' && VC) { VC.q = e.target.value; paintVc(); return; }
   if (e.target.id === 'q-client') { Q.client = e.target.value; paintClients(); }
 });
+function readVcfFile(f) {
+  if (!f) return; const rd = new FileReader();
+  rd.onload = () => { const l = parseVcf(String(rd.result || '')); if (!l.length) { toast('Nenhum contato encontrado nesse arquivo'); return; } closeSheet(); vcfSheet(l); };
+  rd.onerror = () => toast('Não foi possível ler o arquivo');
+  rd.readAsText(f);
+}
 document.addEventListener('change', e => {
+  if (e.target.id === 'vcf-file') { readVcfFile(e.target.files[0]); e.target.value = ''; return; }
+  if (e.target.dataset && e.target.dataset.vci !== undefined && VC) { VC.list[+e.target.dataset.vci].sel = e.target.checked; paintVc(); return; }
   if (e.target.id === 'c-from' || e.target.id === 'c-to') {
     const v = e.target.value, td = todayIso(); if (!v) return render();
     const d = v > td ? td : v;
@@ -1980,13 +2216,22 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); closeDrawer(); } });
 
-try { if (window.__RV_TEST) { window.__RV_TEST.drawSalePdf = drawSalePdf; window.__RV_TEST.drawReportPdf = drawReportPdf; window.__RV_TEST.pdfLogo = pdfLogo; window.__RV_TEST.rpData = rpData; } } catch (e) {}
+try { if (window.__RV_TEST) { window.__RV_TEST.drawSalePdf = drawSalePdf; window.__RV_TEST.drawReportPdf = drawReportPdf; window.__RV_TEST.drawQuotePdf = drawQuotePdf; window.__RV_TEST.pdfLogo = pdfLogo; window.__RV_TEST.parseVcf = parseVcf; window.__RV_TEST.rpData = rpData; } } catch (e) {}
 ensureBiz();
 numberSales();
 save();
 render();
 fbInit();
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  try {
+    const had = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || reloaded) return; reloaded = true; location.reload(); });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      const chk = () => { try { reg.update(); } catch (e) {} };
+      chk(); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
+    }).catch(() => {});
+  } catch (e) {}
+}
 })();
 
 </script>
