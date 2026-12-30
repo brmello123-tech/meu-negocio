@@ -2222,6 +2222,20 @@ numberSales();
 save();
 render();
 fbInit();
+/* botão Voltar do celular: fecha janela/menu, depois volta para Vendas & Caixa; só sai do app estando nela */
+try {
+  if (history && history.pushState && window.addEventListener) {
+    history.replaceState({ rv: 0 }, ''); history.pushState({ rv: 1 }, '');
+    window.addEventListener('popstate', e => {
+      if (e.state && e.state.rv === 1) return;
+      const keep = () => history.pushState({ rv: 1 }, '');
+      if ($('.overlay')) { closeSheet(); keep(); return; }
+      if (document.body.classList.contains('dopen')) { closeDrawer(); keep(); return; }
+      if (view !== 'sales') { go('sales'); keep(); return; }
+      history.back();
+    });
+  }
+} catch (e) {}
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   try {
     const had = !!navigator.serviceWorker.controller; let reloaded = false;
