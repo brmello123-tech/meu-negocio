@@ -504,6 +504,20 @@ button,.btn{max-width:100%;overflow-wrap:break-word}
 .slegend .lg-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slegend .lg-v{color:var(--mute);font-size:14px}
 .slegend .lg-p{text-align:right;font-weight:700}
+
+/* prévia do relatório: nunca sair do quadro */
+.rp-top{flex-wrap:wrap;row-gap:10px}
+.rp-top>div{min-width:0;max-width:100%}
+.rp-top .rp-big{font-size:clamp(18px,5.6vw,26px)}
+.rp-top b{font-size:clamp(14px,4.4vw,16px)}
+.rp-box{min-width:0}
+.rp-box b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(13px,4.3vw,16px)}
+@media (max-width:340px){.rp-top .r{flex-basis:100%;text-align:left}.rp-top .r small{justify-content:flex-start}}
+
+/* quadros pequenos da tela inicial: uma linha só, fonte acompanha a largura do quadro */
+.tile{container-type:inline-size}
+.tile .tl{white-space:nowrap;min-height:0;font-size:clamp(7px,calc(19.5cqw - 4px),13px);gap:clamp(2px,3cqw,5px);letter-spacing:0}
+.tile .tl .ic{flex:none;width:clamp(10px,12cqw,14px);height:clamp(10px,12cqw,14px)}
 </style>
 
 </head>
