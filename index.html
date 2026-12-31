@@ -518,6 +518,9 @@ button,.btn{max-width:100%;overflow-wrap:break-word}
 .tile{container-type:inline-size}
 .tile .tl{white-space:nowrap;min-height:0;font-size:clamp(7px,calc(19.5cqw - 4px),13px);gap:clamp(2px,3cqw,5px);letter-spacing:0}
 .tile .tl .ic{flex:none;width:clamp(10px,12cqw,14px);height:clamp(10px,12cqw,14px)}
+.cat img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.cat .cat-ph{width:100%;aspect-ratio:1/1;border-radius:10px;margin-bottom:6px;display:grid;place-items:center;background:var(--line);color:var(--mute);opacity:.9}
+.cat .cat-ph .ic{width:34%;height:34%;max-width:34px;max-height:34px;opacity:.75}
 </style>
 
 </head>
@@ -601,6 +604,7 @@ const IC = {
   register: '<path d="M8 3h8v5H8zM4 8h16v12H4zM8 12h2M12 12h2M16 12h.01M8 16h8"/>',
   people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>',
   box: '<path d="M3 7h18v4H3zM5 11v9h14v-9M10 15h4"/>',
+  photo: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/>',
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
   bars: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
   pdf: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14h6M9 17h4"/>',
@@ -1349,7 +1353,7 @@ function paintPicker() {
   const cat = sel('item').sort(byName);
   $('#catalog').innerHTML = cat.length ? '<div class="catalog">' + cat.map(i => {
     const l = D.items.find(x => x.itemId === i.id);
-    return '<div class="cat' + (l ? ' on' : '') + '"><button type="button" class="cat-main" data-act="addItem" data-id="' + i.id + '" aria-label="Adicionar ' + esc(i.name) + '">' + (i.img ? '<img alt="" src="' + esc(i.img) + '">' : '') + '<span>' + esc(i.name) + '</span><small>' + money(i.price) + '</small></button>' +
+    return '<div class="cat' + (l ? ' on' : '') + '"><button type="button" class="cat-main" data-act="addItem" data-id="' + i.id + '" aria-label="Adicionar ' + esc(i.name) + '">' + (i.img ? '<img alt="" src="' + esc(i.img) + '">' : '<div class="cat-ph">' + ic('photo', 30) + '</div>') + '<span>' + esc(i.name) + '</span><small>' + money(i.price) + '</small></button>' +
       (l ? '<div class="cat-step"><button type="button" data-act="catQty" data-arg="' + i.id + ':-1" aria-label="Diminuir ' + esc(i.name) + '">−</button><b>' + l.qty + '</b><button type="button" class="plus" data-act="catQty" data-arg="' + i.id + ':1" aria-label="Aumentar ' + esc(i.name) + '">+</button></div>' : '') + '</div>';
   }).join('') + '</div>' : '<p class="mute">Cadastre itens em Produtos & Serviços ou use valor avulso.</p>';
   $('#cart').innerHTML = D.items.length ? '<div class="cart">' + D.items.map((l, i) =>
